@@ -253,7 +253,8 @@ p + p {
 }
 .compare p {
   display: grid;
-  grid-template-columns: 3.2em 1fr;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 0.8em;
   align-items: baseline;
   line-height: 1.7;
 }
@@ -471,7 +472,8 @@ dialog::backdrop {
   }
   .compare p {
     font-size: 15px;
-    grid-template-columns: 2.6em 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
   .compare small {
     font-size: 13px;
@@ -943,9 +945,7 @@ article > details:not(.source) summary {
   padding-left: 15px;
   border-left: 1px solid var(--rule);
 }
-.datebox button:disabled {
-  visibility: hidden;
-}
+
 .history {
   margin: 0;
 }
@@ -1181,9 +1181,16 @@ html:has(dialog[open]) {
   #browse {
     color: var(--rose);
     font-weight: bold;
-    flex-shrink: 0;
+    min-width: 0;
+    justify-content: flex-start;
+    flex: 1;
+  }
+  #browse svg {
+    flex: none;
   }
   #where {
+    font-weight: 400;
+    margin-left: 3px;
     font-size: 13px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1230,21 +1237,12 @@ html:has(dialog[open]) {
   #where {
     max-width: 38vw;
   }
-  .datebox .history {
-    display: inline;
-    order: 2;
-    margin-left: auto;
-  }
+
   .datebox {
     gap: 0;
   }
 }
 @media (max-width: 360px) {
-  .mobile .pager button {
-    font-size: 0;
-    gap: 0;
-    width: 32px;
-  }
   .mobile .pager {
     gap: 6px;
   }
@@ -1290,12 +1288,6 @@ aside nav a.active:after {
   transform: rotate(45deg);
 }
 @media (max-width: 570px) {
-  .datebox .history {
-    margin-left: auto;
-  }
-  .datebox .history:after {
-    content: " ↗";
-  }
   .datebox {
     padding-bottom: 3px;
   }
@@ -1304,8 +1296,7 @@ aside nav a.active:after {
   }
 }
 @media (max-width: 360px) {
-  #date,
-  .datebox .history {
+  #date {
     font-size: 12px;
   }
   .mobile .pager button {
@@ -1325,7 +1316,8 @@ aside nav a.active:after {
   }
 }
 .pager button:disabled {
-  visibility: hidden;
+  opacity: 0.48;
+  color: var(--muted);
 }
 #sheet nav small {
   font-weight: 500;
@@ -1447,17 +1439,155 @@ html:has(.gj-search-overlay.active) {
 .textcopy {
   white-space: pre-wrap;
 }
+
+.issue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--rose);
+  white-space: nowrap;
+  font-size: 14px;
+}
+.issue[aria-disabled] {
+  cursor: default;
+  color: var(--muted);
+  font-size: 13px;
+}
+.issue[href]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-left: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(45deg);
+}
+.newer[href]::before {
+  order: 2;
+  transform: rotate(225deg);
+}
+.datebox {
+  gap: 18px;
+}
+#date {
+  color: var(--ink);
+  min-height: 44px;
+  white-space: nowrap;
+}
+#calendar form {
+  gap: 12px;
+}
+#calendar input {
+  min-width: 0;
+  flex: 1;
+}
+#calendar form button {
+  color: var(--rose);
+  padding: 0 8px;
+}
+#calendar span {
+  display: block;
+  color: var(--rose);
+  font-size: 14px;
+}
+.all-issues {
+  display: block;
+  color: var(--muted);
+  margin-top: 18px;
+  font-size: 14px;
+}
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 12px 2px max(12px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+footer .older {
+  justify-self: start;
+}
+footer .newer {
+  justify-self: end;
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+#sheet nav a {
+  scroll-margin-top: 64px;
+}
+@media (max-width: 1050px) {
+  .datebox {
+    gap: 12px;
+  }
+}
+@media (max-width: 890px) {
+  .datebox {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 5px;
+  }
+  .datebox .older {
+    justify-self: start;
+    padding: 0 4px;
+  }
+  .datebox .newer {
+    justify-self: end;
+    padding: 0 4px;
+  }
+  .mobile .pager button {
+    min-width: 48px;
+    gap: 5px;
+  }
+  .mobile .pager {
+    gap: 16px;
+  }
+  .mobile {
+    gap: 9px;
+  }
+}
+@media (max-width: 360px) {
+  .mobile .pager {
+    gap: 10px;
+  }
+  .datebox .issue,
+  footer .issue,
+  footer a {
+    font-size: 12px;
+  }
+  .issue {
+    gap: 4px;
+  }
+}
+
+#sheet .all-issues {
+  border-top: 1px solid var(--rule);
+  padding: 12px;
+  margin: 8px 0 0;
+  color: var(--rose);
+  font-size: 14px;
+}
+@media (max-width: 890px) {
+  .compare p {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .compare p + p {
+    margin-top: 12px;
+  }
+}
 </style><script id="edition-qr" type="application/json">["0000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000", "0000111111100101111011110111111010001011111110000", "0000100000100101111101000100111110101010000010000", "0000101110101101111101110110110010000010111010000", "0000101110101111110010001100101000111010111010000", "0000101110101011100011110011010010011010111010000", "0000100000101110011000000110011101001010000010000", "0000111111101010101010101010101010101011111110000", "0000000000001101010110110110101110001000000000000", "0000101111100110010001000011111101000011111000000", "0000011110011010101010111001011010111111101110000", "0000010011100010001010101010100110101010100000000", "0000000001001010000100100111000100111101110110000", "0000100001100010010001101000111111110100011010000", "0000100001001000100111000100001101101101111010000", "0000110011111001110110001001110111010101001100000", "0000000011001111001010000101000100011011110010000", "0000011110110001111101101001011101011101001010000", "0000000100000110110000010011101011011011100110000", "0000010101111111101100101010100101000000110000000", "0000001001000111001100000001101101101010100110000", "0000101000101001011100101110100110011000011100000", "0000011101000001000000010101001010111011101110000", "0000101011101110110000001110110110101101100000000", "0000110000010010010100011111001100011001010000000", "0000101110110011111101010011111001010000011000000", "0000100101001011010010111001000011110111110110000", "0000101011100101101111101010101111001011000100000", "0000101011011111101110100110001010111111010110000", "0000001110101001101001110011011101011010011100000", "0000101100010110010010001110100110100101101110000", "0000101001101011011111110010001001101110010100000", "0000100110001011010110111100100010100111010110000", "0000100011100111110101111000001011001111101000000", "0000000000001100011111010101111010101000100010000", "0000111111100111011101001100011110111010101000000", "0000100000101110010001101111010110011000100000000", "0000101110101001111100010101101100101111101100000", "0000101110101101010001110111100011010101010000000", "0000101110101101011010100110101111001111100000000", "0000100000100110000001100101101010001100110100000", "0000111111101110000011010010111101010111101000000", "0000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000"]</script>    <!-- Shared site search -->
     <link rel="stylesheet" href="../../assets/search.css" data-gj-search-style="true">
 </head>
 <body id="home" data-report="v4">
 <div id="track"><div></div></div>
 <header class="cover"><div class="wrap bar">
-<a href="#home" class="brand"><svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7Q10 5 18 10Q26 5 33 7V29Q25 27 18 31Q11 27 3 29ZM18 10V31M8 13L13 14M8 18L13 19M23 15L28 13M23 20L28 18"/></svg>糕校日报</a><div class="datebox"><button id="date" aria-label="选择日报日期"><time id="report-date" datetime="2026-12-22">2026 年 12 月 22 日　星期二</time></button></div><a class="history" href="https://gaogaoselfmedialearninggroup.github.io/x/historical_page_summary.html">‹　往期日报</a><span class="floating-action-stack"></span><button id="theme" aria-label="主题"><svg viewBox="0 0 24 24"></svg></button><button id="whole" class="share">分享导读</button></div>
+<a href="#home" class="brand"><svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7Q10 5 18 10Q26 5 33 7V29Q25 27 18 31Q11 27 3 29ZM18 10V31M8 13L13 14M8 18L13 19M23 15L28 13M23 20L28 18"/></svg>糕校日报</a><div class="datebox"><a class="issue older">上一期</a><button id="date" aria-label="选择日报日期"><time id="report-date" datetime="2026-12-22">2026 年 12 月 22 日　星期二</time></button><a class="issue newer">下一期</a></div><a class="history" href="https://gaogaoselfmedialearninggroup.github.io/x/historical_page_summary.html">往期日报</a><span class="floating-action-stack"></span><button id="theme" aria-label="主题"><svg viewBox="0 0 24 24"></svg></button><button id="whole" class="share">分享导读</button></div>
 </header>
-<div class="mobile"><button id="browse"><svg viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg>目录</button><span id="where"></span><div class="pager"></div></div>
+<div class="mobile"><button id="browse" aria-haspopup="dialog" aria-controls="sheet"><svg viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg>目录<span id="where"></span></button><div class="pager"></div></div>
 <div class="layout wrap"><aside><div class="row"><b>本期目录</b><span class="count"></span></div><nav aria-label="本期目录"></nav><div class="pager"></div></aside>
-<dialog id="sheet"><div class="row"><b>本期目录</b><button onclick="this.closest('dialog').close()">关闭</button></div><nav aria-label="选择话题"></nav></dialog>
+<dialog id="sheet"><div class="row"><b>本期目录</b><button onclick="this.closest('dialog').close()">关闭</button></div><nav aria-label="选择话题"></nav><a class="all-issues" href="https://gaogaoselfmedialearninggroup.github.io/x/historical_page_summary.html">浏览全部往期日报 ↗</a></dialog>
 <main data-window="2026-12-22 03:00 - 2026-12-23 03:00" data-count="711"><section class="lead">
 <div class="row"><span class="badge">今日金句</span><button class="share" id="quote" aria-label="分享金句"></button></div>
 <blockquote aria-live="polite"></blockquote><a id="byline"></a>
@@ -1568,10 +1698,10 @@ html:has(.gj-search-overlay.active) {
 <q>再让他把每一页抠图添加到第一页，进行排版，这是他初步排版结果，我只需要微调一下就行</q><cite>小红书-另见 · 14:33</cite>
 </details>
 </article>
-</section><footer><a href="https://gaogaoselfmedialearninggroup.github.io/x/2026/12/daily_report_2026-12-22.html">在线阅读本期 ↗</a><a href="#home">回到顶部 ↑</a></footer>
+</section><footer><a class="issue older">上一期</a><a href="#home">回到顶部 ↑</a><a class="issue newer">下一期</a></footer>
 </main></div>
 <dialog id="pool"><div class="row">金句画廊<button onclick="this.closest('dialog').close()">关闭</button></div><div id="choices"></div></dialog>
-<dialog id="calendar"><div class="row">打开往期在线日报<button onclick="this.closest('dialog').close()">关闭</button></div><form><input type="date" required value="2026-12-22" max="2026-12-22"><button>打开</button></form><span role="status"></span></dialog>
+<dialog id="calendar"><div class="row">选择日报日期<button onclick="this.closest('dialog').close()">关闭</button></div><form><input type="date" required value="2026-12-22" max="2026-12-22"><button>打开</button></form><span role="status"></span><a class="all-issues" href="https://gaogaoselfmedialearninggroup.github.io/x/historical_page_summary.html">浏览全部往期日报 ↗</a></dialog>
 <script>window.GaosEdition = {
   make(tag, className = "", text = "") {
     return Object.assign(document.createElement(tag), {
@@ -1617,7 +1747,7 @@ articles.forEach((a, i) => {
       a.closest(".group").querySelector("h1").textContent,
       titles[i],
       [...a.querySelectorAll("p,h3,.tools summary")].map(txt),
-      all("h3,.tools summary").map(txt),
+      [...a.querySelectorAll("h3,.tools summary")].map(txt),
     );
 });
 $("#whole").onclick = (e) =>
@@ -1647,43 +1777,66 @@ all(".copy").forEach(
     }),
 );
 const dates = ["2026-12-22", "2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10", "2026-12-09", "2026-12-08", "2026-12-07", "2026-12-06", "2026-12-05", "2026-12-04", "2026-12-03", "2026-12-02", "2026-12-01", "2026-11-30", "2026-11-29", "2026-11-28", "2026-11-27", "2026-11-26", "2026-11-25", "2026-11-24", "2026-11-23", "2026-11-22", "2026-11-21", "2026-11-20", "2026-11-19", "2026-11-18", "2026-11-17", "2026-11-16", "2026-11-15", "2026-11-14", "2026-11-13", "2026-11-12", "2026-11-11", "2026-11-10", "2026-11-09", "2026-11-08", "2026-11-07", "2026-11-06", "2026-11-05", "2026-11-04", "2026-11-03", "2026-11-02", "2026-11-01", "2026-10-31", "2026-10-30", "2026-10-29", "2026-10-28", "2026-10-27", "2026-10-26", "2026-10-25", "2026-10-24", "2026-10-23", "2026-10-22", "2026-10-21", "2026-10-20", "2026-10-19", "2026-10-18", "2026-10-17", "2026-10-16", "2026-10-15", "2026-10-14", "2026-10-13", "2026-10-12", "2026-10-11", "2026-10-10", "2026-10-09", "2026-10-08", "2026-10-07", "2026-10-06", "2026-10-05", "2026-10-04", "2026-10-03", "2026-10-02", "2026-10-01", "2026-09-30", "2026-09-29", "2026-09-28", "2026-09-27", "2026-09-26", "2026-09-25", "2026-09-24", "2026-09-23", "2026-09-22", "2026-09-21", "2026-09-20", "2026-09-19", "2026-09-18", "2026-09-17", "2026-09-16", "2026-09-15", "2026-09-14", "2026-09-13", "2026-09-12", "2026-09-11", "2026-09-10", "2026-09-09", "2026-09-08", "2026-09-07", "2026-09-06", "2026-09-05", "2026-09-04", "2026-09-03", "2026-09-02", "2026-09-01", "2026-08-31", "2026-08-30", "2026-08-29", "2026-08-28", "2026-08-27", "2026-08-26", "2026-08-25", "2026-08-24", "2026-08-23", "2026-08-22", "2026-08-21", "2026-08-20", "2026-08-19", "2026-08-18", "2026-08-17", "2026-08-16", "2026-08-15", "2026-08-14", "2026-08-13", "2026-08-12", "2026-08-11", "2026-08-10", "2026-08-09", "2026-08-08", "2026-08-07", "2026-08-06", "2026-08-05", "2026-08-04", "2026-08-03", "2026-08-02", "2026-08-01", "2026-07-31", "2026-07-30", "2026-07-29", "2026-07-28", "2026-07-27", "2026-07-26", "2026-07-25", "2026-07-24", "2026-07-23", "2026-07-22", "2026-07-21", "2026-07-20", "2026-07-19", "2026-07-18", "2026-07-17", "2026-07-16", "2026-07-15", "2026-07-14", "2026-07-13", "2026-07-12", "2026-07-11", "2026-07-10", "2026-07-09", "2026-07-08", "2026-07-07", "2026-07-06", "2026-07-05", "2026-07-04", "2026-07-03", "2026-07-02", "2026-07-01", "2026-06-30", "2026-06-29", "2026-06-28", "2026-06-27", "2026-06-26", "2026-06-25", "2026-06-24", "2026-06-23", "2026-06-22", "2026-06-21", "2026-06-20", "2026-06-19", "2026-06-18", "2026-06-17", "2026-06-16", "2026-06-15", "2026-06-14", "2026-06-13", "2026-06-12", "2026-06-11", "2026-06-10", "2026-06-09", "2026-06-08", "2026-06-07", "2026-06-06", "2026-06-05", "2026-06-04", "2026-06-03", "2026-06-02", "2026-06-01", "2026-05-31", "2026-05-30", "2026-05-29", "2026-05-28", "2026-05-27", "2026-05-26", "2026-05-25", "2026-05-24", "2026-05-23", "2026-05-22", "2026-05-21", "2026-05-20", "2026-05-19", "2026-05-18", "2026-05-17", "2026-05-16", "2026-05-15", "2026-05-14", "2026-05-13", "2026-05-12", "2026-05-11", "2026-05-10", "2026-05-09", "2026-05-08", "2026-05-07", "2026-05-06", "2026-05-05", "2026-05-04", "2026-05-03", "2026-05-02", "2026-05-01", "2026-04-30", "2026-04-29", "2026-04-28", "2026-04-27", "2026-04-26", "2026-04-25", "2026-04-24", "2026-04-23", "2026-04-22", "2026-04-21", "2026-04-20", "2026-04-19", "2026-04-18", "2026-04-17", "2026-04-16", "2026-04-15", "2026-04-14", "2026-04-13", "2026-04-12", "2026-04-11", "2026-04-10", "2026-04-09", "2026-04-08", "2026-04-07", "2026-04-06", "2026-04-05", "2026-04-04", "2026-04-03", "2026-04-02", "2026-04-01", "2026-03-31", "2026-03-30", "2026-03-29", "2026-03-28", "2026-03-27", "2026-03-26", "2026-03-25", "2026-03-24", "2026-03-23", "2026-03-22", "2026-03-21", "2026-03-20", "2026-03-19", "2026-03-18", "2026-03-17", "2026-03-16", "2026-03-15", "2026-03-14", "2026-03-13", "2026-03-12", "2026-03-11", "2026-03-10", "2026-03-09", "2026-03-08", "2026-03-07", "2026-03-06", "2026-03-05", "2026-03-04", "2026-03-03", "2026-03-02", "2026-03-01", "2026-02-28", "2026-02-27", "2026-02-26", "2026-02-25", "2026-02-24", "2026-02-23", "2026-02-22", "2026-02-21", "2026-02-20", "2026-02-19", "2026-02-18", "2026-02-17", "2026-02-16", "2026-02-15", "2026-02-14", "2026-02-13", "2026-02-12", "2026-02-11", "2026-02-10", "2026-02-09", "2026-02-08", "2026-02-07", "2026-02-06", "2026-02-05", "2026-02-04", "2026-02-03", "2026-02-02", "2026-02-01", "2026-01-31", "2026-01-30", "2026-01-29", "2026-01-28", "2026-01-27", "2026-01-26", "2026-01-25", "2026-01-24", "2026-01-23", "2026-01-22", "2026-01-21", "2026-01-20", "2026-01-19", "2026-01-18", "2026-01-17", "2026-01-16", "2026-01-15", "2026-01-14", "2026-01-13", "2026-01-12", "2026-01-11", "2026-01-10", "2026-01-09", "2026-01-08", "2026-01-07", "2026-01-06", "2026-01-05", "2026-01-04", "2026-01-03", "2026-01-02", "2026-01-01", "2025-12-31", "2025-12-30", "2025-12-29", "2025-12-28", "2025-12-27", "2025-12-26", "2025-12-25", "2025-12-24", "2025-12-23", "2025-12-22", "2025-12-21", "2025-12-20", "2025-12-19", "2025-12-18", "2025-12-17", "2025-12-16", "2025-12-15", "2025-12-14", "2025-12-13", "2025-12-12", "2025-12-11", "2025-12-10", "2025-12-09", "2025-12-08", "2025-12-07", "2025-12-06", "2025-12-05", "2025-12-04", "2025-12-03", "2025-12-02", "2025-12-01", "2025-11-30", "2025-11-29", "2025-11-28", "2025-11-27", "2025-11-26", "2025-11-25", "2025-11-24", "2025-11-23", "2025-11-22", "2025-11-21", "2025-11-20", "2025-11-19", "2025-11-18", "2025-11-17", "2025-11-16", "2025-11-15", "2025-11-14", "2025-11-13", "2025-11-12", "2025-11-11", "2025-11-10", "2025-11-09", "2025-11-08", "2025-11-07", "2025-11-06", "2025-11-05", "2025-11-04", "2025-11-03", "2025-11-02", "2025-11-01", "2025-10-31", "2025-10-30", "2025-10-29", "2025-10-28", "2025-10-27", "2025-10-26", "2025-10-25", "2025-10-24", "2025-10-23", "2025-10-22", "2025-10-21", "2025-10-20", "2025-10-19", "2025-10-18", "2025-10-17", "2025-10-16", "2025-10-15", "2025-10-14", "2025-10-13", "2025-10-12", "2025-10-11", "2025-10-10", "2025-10-09", "2025-10-08", "2025-10-07", "2025-10-06", "2025-10-05", "2025-10-04", "2025-10-03", "2025-10-02", "2025-10-01", "2025-09-30", "2025-09-29", "2025-09-28", "2025-09-27", "2025-09-26", "2025-09-25", "2025-09-24", "2025-09-23"];
-let refreshed = false;
-function openCalendar() {
-  $("#calendar span").textContent = "";
-  $("#calendar").showModal();
-  if (refreshed || !location.protocol.startsWith("http")) return;
-  fetch(new URL("../../search-index.json", location.href))
+const online = /^https?:$/.test(location.protocol);
+function issueURL(day) {
+  const month = day.slice(0, 7).replace("-", "/");
+  return new URL(
+    "../../" + month + "/daily_report_" + day + ".html",
+    online ? location.href : url,
+  ).href;
+}
+function syncIssues() {
+  const index = dates.indexOf(date);
+  $("#calendar input").min = dates[dates.length - 1];
+  $("#calendar input").max = dates[0];
+  for (const link of all(".issue")) {
+    const older = link.classList.contains("older");
+    const day = dates[index + (older ? 1 : -1)];
+    const label = older ? "上一期" : "下一期";
+    if (day) {
+      link.href = issueURL(day);
+      link.removeAttribute("aria-disabled");
+      link.title = label + "日报 · " + day;
+      link.textContent =
+        label +
+        (link.closest("footer") ? " " + day.slice(5).replace("-", "/") : "");
+    } else {
+      link.removeAttribute("href");
+      link.setAttribute("aria-disabled", "true");
+      link.title = older ? "已经是第一期" : "已经是最新一期";
+      link.textContent = older ? "首期" : "最新一期";
+    }
+  }
+}
+syncIssues();
+if (online) {
+  fetch(new URL("../../search-index.json", location.href), {
+    cache: "no-cache",
+  })
     .then((r) => r.json())
     .then((data) => {
-      if (!Array.isArray(data.dates) || !data.dates.length) return;
-      dates.splice(0, dates.length, ...data.dates);
-      $("#calendar input").max = dates[0];
-      refreshed = true;
+      if (!Array.isArray(data.dates) || !data.dates.includes(date)) return;
+      const fresh = data.dates.filter(
+        (d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d),
+      );
+      dates.splice(0, dates.length, ...new Set(fresh.sort().reverse()));
+      syncIssues();
     })
-    .catch(() => {});
+    .catch(() => {}); // Keep the embedded issue list offline.
 }
-function go(day) {
-  if (day === date) {
-    $("#calendar").close();
-    return;
-  }
-  if (!dates.includes(day)) {
-    $("#calendar span").textContent = "这一天没有收录日报";
-    return;
-  }
-  location.href = new URL(
-    "../../" +
-      day.slice(0, 7).replace("-", "/") +
-      "/daily_report_" +
-      day +
-      ".html",
-    url,
-  );
-}
-$("#date").onclick = openCalendar;
+$("#date").onclick = () => {
+  $("#calendar span").textContent = "";
+  $("#calendar input").value = date;
+  $("#calendar").showModal();
+};
+$("#calendar input").oninput = () => ($("#calendar span").textContent = "");
 $("#calendar form").onsubmit = (e) => {
   e.preventDefault();
-  go($("#calendar input").value);
+  const day = $("#calendar input").value;
+  if (day === date) $("#calendar").close();
+  else if (!dates.includes(day))
+    $("#calendar span").textContent = "这一天没有收录日报";
+  else location.href = issueURL(day);
 };
 
 $("#theme").onclick = () => {
@@ -1768,15 +1921,34 @@ $("#stats").textContent =
   " 篇　·　全文约 " +
   Math.ceil(size / 450) +
   " 分钟";
+// Give short final sections room to align just below the sticky bar.
+const main = $("main");
+function align(n) {
+  const target = nodes[n];
+  main.style.minHeight = "";
+  const offset = n ? parseFloat(getComputedStyle(target).scrollMarginTop) : 0;
+  const y = n
+    ? Math.max(0, scrollY + target.getBoundingClientRect().top - offset)
+    : 0;
+  const gap =
+    y + innerHeight - ($("footer").getBoundingClientRect().bottom + scrollY);
+  if (n && gap > 0)
+    main.style.minHeight = Math.ceil(main.offsetHeight + gap) + "px";
+  scrollTo({ top: y, behavior: "instant" });
+  pinned = { n, y: scrollY };
+  highlight();
+}
 function jump(n) {
   if (n < 0 || n >= nodes.length) return;
   if (sheet.open) sheet.close();
   const target = nodes[n];
-  if (location.hash !== "#" + target.id) location.hash = target.id;
-  target.scrollIntoView({ block: "start", behavior: "instant" });
+  if (location.hash !== "#" + target.id) {
+    try {
+      history.replaceState(null, "", "#" + target.id);
+    } catch {}
+  }
   if (n) target.focus({ preventScroll: true });
-  pinned = { n, y: scrollY };
-  highlight();
+  align(n);
 }
 $("#byline").onclick = (ev) => {
   ev.preventDefault();
@@ -1812,7 +1984,7 @@ for (const pager of all(".pager")) {
     const b = make(
       "button",
       off < 0 ? "back" : "forward",
-      off < 0 ? "上一篇" : "下一篇",
+      off < 0 ? "上一节" : "下一节",
     );
     b.onclick = () => jump(active + off === nodes.length ? 0 : active + off);
     pager.append(b);
@@ -1824,9 +1996,16 @@ function highlight() {
   nodes.forEach((a, i) => {
     if (a.getBoundingClientRect().top <= top + 45) n = i;
   });
-  const max = document.documentElement.scrollHeight - innerHeight;
+  let max = document.documentElement.scrollHeight - innerHeight;
+  if (
+    main.style.minHeight &&
+    innerHeight <= $("footer").getBoundingClientRect().bottom
+  ) {
+    main.style.minHeight = "";
+    max = document.documentElement.scrollHeight - innerHeight;
+  }
   if (pinned && Math.abs(pinned.y - scrollY) > 3) pinned = null;
-  if (max > 0 && scrollY >= max - 3) n = articles.length;
+  if (max > 3 && scrollY >= max - 3) n = articles.length;
   if (pinned) n = pinned.n;
   $("#track div").style.width =
     (max > 0 ? Math.min(100, (scrollY / max) * 100) : 0) + "%";
@@ -1849,15 +2028,18 @@ function highlight() {
     });
   all(".back").forEach((b) => {
     b.disabled = n === 0;
-    b.textContent = n === 1 ? "顶部" : "上一篇";
+    b.textContent = n === 1 ? "回顶部" : "上一节";
     b.title = labels[n - 1] || "";
-    b.setAttribute("aria-label", b.title || "上一篇");
+    b.setAttribute(
+      "aria-label",
+      [b.textContent, b.title].filter(Boolean).join(" · "),
+    );
   });
   all(".forward").forEach((b) => {
-    b.textContent = n === articles.length ? "回顶部" : "下一篇";
+    b.textContent = n === articles.length ? "回顶部" : "下一节";
     b.disabled = false;
     b.title = n === articles.length ? "回到顶部" : labels[n + 1];
-    b.setAttribute("aria-label", b.title);
+    b.setAttribute("aria-label", b.textContent + " · " + b.title);
   });
 }
 $("#browse").onclick = () => {
@@ -1872,15 +2054,13 @@ highlight();
 addEventListener("scroll", highlight, { passive: true });
 addEventListener("resize", highlight);
 new ResizeObserver(highlight).observe(document.body);
-const mobile = matchMedia("(max-width:570px)");
-const archive = $(".history");
-archive.textContent = "往期日报";
-function relocate() {
-  if (mobile.matches) $("#date").after(archive);
-  else $("#theme").before(archive);
-}
-relocate();
-mobile.addEventListener("change", relocate);
+const initial = nodes.findIndex((node) => "#" + node.id === location.hash);
+if (initial > 0)
+  window.addEventListener(
+    "load",
+    () => requestAnimationFrame(() => align(initial)),
+    { once: true },
+  );
 
 ;
 (() => {
@@ -1928,7 +2108,7 @@ mobile.addEventListener("change", relocate);
     const title = wrap(context, details.title);
     context.font = bodyFont;
     const body = details.paragraphs.flatMap((paragraph) => [
-      ...wrap(context, paragraph),
+      ...paragraph.split(/\r?\n/).flatMap((line) => wrap(context, line)),
       "",
     ]);
     if (body.length) body.pop();
