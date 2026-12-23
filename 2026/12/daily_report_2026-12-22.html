@@ -1577,6 +1577,243 @@ footer a {
     margin-top: 12px;
   }
 }
+
+main {
+  min-width: 0;
+}
+.shelf,
+.actions,
+.filters,
+.record {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.shelf {
+  font-size: 13px;
+  color: var(--rose);
+  margin-left: auto;
+  gap: 16px;
+}
+.lead .badge,
+article > .row > span {
+  margin-right: auto;
+}
+.bookmark,
+.copy-line {
+  min-height: 36px;
+  min-width: 36px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.bookmark[aria-pressed="true"] svg {
+  fill: var(--rose);
+  stroke: var(--rose);
+}
+.copy + .bookmark {
+  vertical-align: middle;
+}
+.digest,
+.tracking {
+  font-size: 15px;
+  color: var(--body);
+  line-height: 1.8;
+  margin: 14px 3px;
+  overflow-wrap: anywhere;
+}
+.digest b,
+.tracking b {
+  font-size: 14px;
+  color: var(--rose);
+  margin-right: 9px;
+}
+.tracking {
+  margin-block: 8px;
+  padding-left: 12px;
+  border-left: 2px solid var(--edge);
+}
+.past,
+.resource {
+  display: block;
+  color: var(--rose);
+  font-size: 14px;
+  line-height: 1.6;
+  padding-block: 7px;
+  overflow-wrap: anywhere;
+}
+.past time {
+  margin-right: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.tracking .past {
+  padding: 3px 0;
+  font-size: 13px;
+}
+.numbers {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+.numbers summary {
+  color: inherit;
+  font-size: inherit;
+}
+.numbers[open]:not(.source) {
+  display: block;
+}
+.numbers[open]:not(.source) summary {
+  margin-top: 0;
+}
+.numbers div {
+  padding-bottom: 10px;
+}
+.brief {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 3px;
+}
+.times,
+.keywords,
+.actions,
+.similar {
+  font-size: 13px;
+  color: var(--muted);
+}
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 9px;
+}
+.keywords span,
+.filters button {
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--wash);
+  color: var(--body);
+}
+.actions {
+  gap: 8px;
+  color: var(--rose);
+  margin-top: 2px;
+}
+.actions button {
+  flex: none;
+}
+.actions button:first-child {
+  flex: 0 1 auto;
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.actions .bookmark {
+  margin-left: auto;
+}
+.similar {
+  border-top: 1px solid var(--rule);
+  padding-top: 13px;
+  margin-top: 15px;
+}
+#library {
+  width: min(94vw, 580px);
+  height: min(78dvh, 720px);
+  color: var(--ink);
+}
+#library[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+#library input {
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+}
+#library .row {
+  font-size: 18px;
+}
+#library .row button {
+  font-size: 15px;
+}
+.filters {
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.filters button[aria-pressed="true"] {
+  color: var(--rose);
+  background: var(--soft);
+  font-weight: bold;
+}
+.results {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.record {
+  flex-wrap: wrap;
+  gap: 0 18px;
+  padding: 14px 0 6px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.record a {
+  width: 100%;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+.record button {
+  font-size: 13px;
+  color: var(--rose);
+}
+.note,
+.empty {
+  width: 100%;
+  color: var(--muted);
+  font-size: 13px;
+}
+.empty {
+  padding: 40px 0;
+  text-align: center;
+}
+#notice:not(:empty) {
+  position: fixed;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--page);
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  z-index: 20;
+  pointer-events: none;
+}
+@media (max-width: 360px) {
+  .shelf {
+    gap: 8px;
+  }
+  .brief,
+  .numbers,
+  .shelf {
+    font-size: 12px;
+  }
+  .actions {
+    font-size: 12px;
+  }
+}
+
+.brief {position:relative;display:block}
+.shelf {position:absolute;top:0;right:0;white-space:nowrap}
+.tracking a {color:var(--rose);white-space:nowrap;font-size:13px}
+.numbers summary {white-space:nowrap;gap:5px}
+@media(max-width:340px){.shelf {gap:7px}.numbers summary{font-size:11.5px}}
 </style><script id="edition-qr" type="application/json">["0000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000", "0000111111100101111011110111111010001011111110000", "0000100000100101111101000100111110101010000010000", "0000101110101101111101110110110010000010111010000", "0000101110101111110010001100101000111010111010000", "0000101110101011100011110011010010011010111010000", "0000100000101110011000000110011101001010000010000", "0000111111101010101010101010101010101011111110000", "0000000000001101010110110110101110001000000000000", "0000101111100110010001000011111101000011111000000", "0000011110011010101010111001011010111111101110000", "0000010011100010001010101010100110101010100000000", "0000000001001010000100100111000100111101110110000", "0000100001100010010001101000111111110100011010000", "0000100001001000100111000100001101101101111010000", "0000110011111001110110001001110111010101001100000", "0000000011001111001010000101000100011011110010000", "0000011110110001111101101001011101011101001010000", "0000000100000110110000010011101011011011100110000", "0000010101111111101100101010100101000000110000000", "0000001001000111001100000001101101101010100110000", "0000101000101001011100101110100110011000011100000", "0000011101000001000000010101001010111011101110000", "0000101011101110110000001110110110101101100000000", "0000110000010010010100011111001100011001010000000", "0000101110110011111101010011111001010000011000000", "0000100101001011010010111001000011110111110110000", "0000101011100101101111101010101111001011000100000", "0000101011011111101110100110001010111111010110000", "0000001110101001101001110011011101011010011100000", "0000101100010110010010001110100110100101101110000", "0000101001101011011111110010001001101110010100000", "0000100110001011010110111100100010100111010110000", "0000100011100111110101111000001011001111101000000", "0000000000001100011111010101111010101000100010000", "0000111111100111011101001100011110111010101000000", "0000100000101110010001101111010110011000100000000", "0000101110101001111100010101101100101111101100000", "0000101110101101010001110111100011010101010000000", "0000101110101101011010100110101111001111100000000", "0000100000100110000001100101101010001100110100000", "0000111111101110000011010010111101010111101000000", "0000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000", "0000000000000000000000000000000000000000000000000"]</script>    <!-- Shared site search -->
     <link rel="stylesheet" href="../../assets/search.css" data-gj-search-style="true">
 </head>
@@ -1588,8 +1825,8 @@ footer a {
 <div class="mobile"><button id="browse" aria-haspopup="dialog" aria-controls="sheet"><svg viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg>目录<span id="where"></span></button><div class="pager"></div></div>
 <div class="layout wrap"><aside><div class="row"><b>本期目录</b><span class="count"></span></div><nav aria-label="本期目录"></nav><div class="pager"></div></aside>
 <dialog id="sheet"><div class="row"><b>本期目录</b><button onclick="this.closest('dialog').close()">关闭</button></div><nav aria-label="选择话题"></nav><a class="all-issues" href="https://gaogaoselfmedialearninggroup.github.io/x/historical_page_summary.html">浏览全部往期日报 ↗</a></dialog>
-<main data-window="2026-12-22 03:00 - 2026-12-23 03:00" data-count="711"><section class="lead">
-<div class="row"><span class="badge">今日金句</span><button class="share" id="quote" aria-label="分享金句"></button></div>
+<main data-window="2026-12-22 03:00 - 2026-12-23 03:00" data-count="798"><section class="lead">
+<div class="row"><span class="badge">今日金句</span><button class="copy-line">复制</button><button class="share" id="quote" aria-label="分享金句"></button></div>
 <blockquote aria-live="polite"></blockquote><a id="byline"></a>
 <div class="switches"><button id="swap"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5m-4 4a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></svg>换一句</button><button id="gallery">金句画廊</button></div>
 <svg class="art" viewBox="0 0 230 150" aria-hidden="true" fill="none" stroke="#653f4c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
@@ -1612,6 +1849,9 @@ footer a {
 <path d="m38 32 3 9 9 3-9 3-3 9-3-9-9-3 9-3Zm80-21 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#fff" stroke="#bd7186" stroke-width="1.6"/>
 </svg>
 </section>
+<div class="digest"><b>今日导读</b>笔记没人评论，先把自己的处境写进问题里。今天从一组标题改稿看，怎样让读者有话可接。</div>
+<div class="tracking"><b>往期追踪</b>昨天的搬运求助有了回音。今天 10:04，有群友回复已举报，尚未看到平台处理结果。 <a href="https://gaogaoselfmedialearninggroup.github.io/x/2026/12/daily_report_2026-12-21.html#:~:text=%E7%AC%94%E8%AE%B0%E8%A2%AB%E4%B8%80%E5%AD%97%E4%B8%8D%E6%94%B9%E6%90%AC%E8%BF%90%EF%BC%8C%E7%BE%A4%E5%8F%8B%E9%9B%86%E4%BD%93%E4%B8%BE%E6%8A%A5">查看前情 ↗</a></div>
+<div class="brief"><details class="numbers"><summary>798 条消息 · 49 人参与</summary><div>2026-12-22 03:00 - 2026-12-23 03:00（北京时间）<br>统计群成员发送的消息，含图片与表情，不含系统通知。参与人数按发言账号去重。</div></details><div class="shelf"><button data-shelf="收藏">我的收藏</button><button data-shelf="工具箱">工具箱</button></div></div>
 <div class="intro"><span id="stats"></span><button id="expand">全部展开</button></div><section class="group"><h1>深度话题</h1>
 <article data-lead id="story-1" data-label="帖子没人评论，钩子怎么埋" tabindex="-1"><div class="row"><span>互动钩子</span><button class="share" aria-label="分享互动钩子"></button></div><h2>帖子没人评论，先埋一个带处境的钩子</h2>
 <p>饭煲发了几篇产品、职场相处的笔记，评论栏几乎空着；她想模仿一个“封面和标题一样”的账号，又说不清该改哪里。糕给她的判断很直接：“看完了不知道要说什么”，也就是没有给读者留下可接的话头。她举了“老实人怎么做产品啊？求求了”这类带求助姿态的标题，认为比原名更有互动欲。</p>
@@ -1629,9 +1869,15 @@ footer a {
 <h3>钩子要带自己的处境</h3>
 <p>糕当晚发了一个互动钩子，半小时勾来 4 条评论。她的做法不是干巴巴提问，而是借“合伙人”人设的具体情况发问——“钩子的话不能干巴巴的问，配合一点个人情况”。她后来提到，沐浴油那条也有很多人来评论给意见。kiki 也有一篇：晚上饿了发互动，因为真饿、又哐哐回评论，收到 20 多条。糕的总结是，自媒体最难的是代入用户视角；她当时指出饭煲还是作者视角，建议先从给别人互动练起，刷到想评论的帖子就琢磨自己为什么想评论。</p>
 </details>
-<details class="source"><summary>群聊原句</summary>
+<details class="source"><summary>原句与相关讨论</summary>
+<div class="times">讨论时间　13:46 – 21:41</div>
+<div class="keywords"><span>标题改稿</span><span>评论区</span><span>互动钩子</span></div>
 <q>自媒体最难的是代入用户视角</q><cite>糕 · 13:55</cite>
 <q>你得自己埋好钩子</q><cite>糕 · 13:53</cite>
+<div class="similar"><b>相关讨论</b>
+<a class="past" href="https://gaogaoselfmedialearninggroup.github.io/x/2026/09/daily_report_2026-09-26.html#:~:text=%E5%B0%8F%E7%BA%A2%E4%B9%A6%E4%BA%92%E5%8A%A8%E5%BC%8F%E5%86%85%E5%AE%B9%E5%88%9B%E4%BD%9C%EF%BC%9A%E4%BB%8E%22%E9%92%A9%E5%AD%90%22%E5%88%B0%22%E5%BC%80%E5%B0%8F%E4%BC%9A%22"><time>2026-09-26</time>小红书互动式内容创作：从&quot;钩子&quot;到&quot;开小会&quot; ↗</a>
+<a class="past" href="https://gaogaoselfmedialearninggroup.github.io/x/2026/08/daily_report_2026-08-25.html#:~:text=%E6%8F%90%E9%97%AE%EF%BC%9A%E7%AC%94%E8%AE%B0%E7%82%B9%E8%B5%9E%E6%94%B6%E8%97%8F%E5%A4%9A%E4%BD%86%E8%AF%84%E8%AE%BA%E6%9E%81%E5%B0%91%EF%BC%8C%E6%98%AF%E6%99%AE%E9%81%8D%E7%8E%B0%E8%B1%A1%E5%90%97%EF%BC%9F"><time>2026-08-25</time>提问：笔记点赞收藏多但评论极少，是普遍现象吗？ ↗</a>
+</div>
 </details>
 </article>
 </section>
@@ -1644,9 +1890,15 @@ footer a {
 <h3>流量主：100 粉和实名</h3>
 <p>熊熊的号评论区很多，却没有广告窗口；MUSEDAILY 记得一般 3 条评论就会有，糕先问“开流量主了吗”。熊熊猜是贴图号没实名，糕接着问“没到关注 100？”，得知只有 52 粉后说，要粉丝到 100 才能开通流量主，才有广告位和补贴，另外当然要实名。</p>
 </details>
-<details class="source"><summary>群聊原句</summary>
+<details class="source"><summary>原句与相关讨论</summary>
+<div class="times">讨论时间　11:58 – 23:34</div>
+<div class="keywords"><span>限流</span><span>敏感词</span><span>流量主</span></div>
 <q>只有违规才会限流</q><cite>糕 · 11:58</cite>
 <q>咨询是敏感词，有导流嫌疑</q><cite>糕 · 12:40</cite>
+<div class="similar"><b>相关讨论</b>
+<a class="past" href="https://gaogaoselfmedialearninggroup.github.io/x/2026/01/daily_report_2026-01-27.html#:~:text=%E6%8F%90%E9%97%AE%EF%BC%9A%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%AE%A1%E6%A0%B8%E6%96%B0%E9%A3%8E%E5%90%91%E2%80%94%E2%80%94%E4%B8%BA%E4%BD%95%E5%86%85%E5%AE%B9%E6%97%A0%E6%95%8F%E6%84%9F%E8%AF%8D%E4%BB%8D%E8%A2%AB%E9%99%90%E6%B5%81%EF%BC%9F"><time>2026-01-27</time>提问：小红书审核新风向——为何内容无敏感词仍被限流？ ↗</a>
+<a class="past" href="https://gaogaoselfmedialearninggroup.github.io/x/2026/12/daily_report_2026-12-09.html#:~:text=%E5%8D%83%E9%97%AE%E5%95%86%E5%8D%95%E5%8D%A1%E5%AE%A1%E5%A4%8D%E7%9B%98%EF%BC%9A%E6%8D%A2%E6%8E%89%E6%95%8F%E6%84%9F%E8%AF%8D%E6%89%8D%E6%8E%A8%E5%BE%97%E5%8A%A8"><time>2026-12-09</time>千问商单卡审复盘：换掉敏感词才推得动 ↗</a>
+</div>
 </details>
 </article>
 </section>
@@ -1661,9 +1913,15 @@ footer a {
 <h3>正能量能不能当筛选标准</h3>
 <p>AA昍从长期赚钱角度提出另一套筛选：越是正能量、走正道，越能长期赚到钱，哪怕从自私角度也该尽早瞄准这类人群、远离消费主义；他举贾玲用亲妈卖惨后反噬为例，认为靠骂父母换流量不靠谱。这属于群友的长期判断，不是当天验证过的结论。</p>
 </details>
-<details class="source"><summary>群聊原句</summary>
+<details class="source"><summary>原句与相关讨论</summary>
+<div class="times">讨论时间　19:19 – 19:21</div>
+<div class="keywords"><span>账号变现</span><span>商单</span><span>情绪价值</span></div>
 <q>不是没支付能力，是不打算支付。</q><cite>糕 · 19:19</cite>
 <q>c端完全是0变现，b端偶尔努努力能接个单</q><cite>糕 · 19:20</cite>
+<div class="similar"><b>相关讨论</b>
+<a class="past" href="https://gaogaoselfmedialearninggroup.github.io/x/2026/06/daily_report_2026-06-14.html#:~:text=%E8%B4%A6%E5%8F%B7%E5%8F%98%E7%8E%B0%E7%9A%84%E5%BA%95%E5%B1%82%E9%80%BB%E8%BE%91%EF%BC%9AB%E7%AB%AF%E6%A0%87%E5%87%86%E5%8C%96%E5%95%86%E5%8D%95%20vs%20C%E7%AB%AF%E7%A7%81%E5%9F%9F%E4%BF%A1%E4%BB%BB%E5%8F%98%E7%8E%B0"><time>2026-06-14</time>账号变现的底层逻辑：B端标准化商单 vs C端私域信任变现 ↗</a>
+<a class="past" href="https://gaogaoselfmedialearninggroup.github.io/x/2026/10/daily_report_2026-10-07.html#:~:text=%E5%A6%82%E4%BD%95%E8%AF%86%E5%88%AB%22%E7%9C%8B%E8%B5%B7%E6%9D%A5%E8%83%BD%E5%8F%98%E7%8E%B0%22%E7%9A%84%E8%B4%A6%E5%8F%B7%EF%BC%9A%E5%95%86%E5%8D%95%E9%80%8F%E8%A7%86%E6%B3%95"><time>2026-10-07</time>如何识别&quot;看起来能变现&quot;的账号：商单透视法 ↗</a>
+</div>
 </details>
 </article>
 <article  id="story-4" data-label="涨粉靠爆款还是主页" tabindex="-1"><div class="row"><span>涨粉归因</span><button class="share" aria-label="分享涨粉归因"></button></div><h2>一篇涨近百粉：连载、合集和主页承接</h2>
@@ -1676,9 +1934,15 @@ footer a {
 <h3>一年和一周的差距</h3>
 <p>绵羊绵羊的反应是“你好快呀”，并说自己做到 1000 粉用了一年、感到“惭愧”。另见把原因部分归给群里的经验：“没有这个群我也做不到这么快。”两人的起点和更新频率没有被完整比较，这组对照只能说明增速差异。</p>
 </details>
-<details class="source"><summary>群聊原句</summary>
+<details class="source"><summary>原句与相关讨论</summary>
+<div class="times">讨论时间　14:15 – 15:31</div>
+<div class="keywords"><span>涨粉</span><span>连载</span><span>主页</span></div>
 <q>我最初的目标是年底做到一千，挑战目标是圣诞，没想到这么快</q><cite>小红书-另见 · 14:16</cite>
 <q>早上起床发现昨天睡前搬运的凑数视频给我涨粉了，现在还在涨。。。真是精心解读的帖子无人关注，AI随便胡诌了两句转化喜人</q><cite>福尔梅斯/查理的大厂妈妈 · 15:31</cite>
+<div class="similar"><b>相关讨论</b>
+<a class="past" href="https://gaogaoselfmedialearninggroup.github.io/x/2026/10/daily_report_2026-10-23.html#:~:text=%E4%B8%BB%E9%A1%B5%E5%9E%82%E7%9B%B4%E7%A7%AF%E7%B4%AF%20vs%20%E7%88%86%E6%AC%BE%E6%B6%A8%E7%B2%89%EF%BC%9A%E6%B5%81%E9%87%8F%E6%9D%A5%E4%BA%86%E6%8E%A5%E5%BE%97%E4%BD%8F%E5%90%97%EF%BC%9F"><time>2026-10-23</time>主页垂直积累 vs 爆款涨粉：流量来了接得住吗？ ↗</a>
+<a class="past" href="https://gaogaoselfmedialearninggroup.github.io/x/2026/12/daily_report_2026-12-06.html#:~:text=%E5%86%B7%E5%90%AF%E5%8A%A8%E6%B6%A8%E7%B2%89%E6%B3%95%EF%BC%9A%E7%94%A8%E2%80%9C%E6%9C%89%E7%94%A8%E8%AF%84%E8%AE%BA%E2%80%9D%E6%92%AC%E5%8A%A8%E4%B8%BB%E9%A1%B5%E6%B5%81%E9%87%8F"><time>2026-12-06</time>冷启动涨粉法：用“有用评论”撬动主页流量 ↗</a>
+</div>
 </details>
 </article>
 </section>
@@ -1693,15 +1957,28 @@ footer a {
 <h3>排版本身靠练</h3>
 <p>糕的看法是，产品图最难找，排版反而可以直接抠背景；她认为排版要练，练久了不用找模板，自己就知道哪个位置该放什么。</p>
 </details>
-<details class="source"><summary>群聊原句</summary>
+<a class="resource" href="https://www.canva.cn/" target="_blank" rel="noopener noreferrer nofollow">打开可画官网 ↗</a>
+<details class="source"><summary>原句与相关讨论</summary>
+<div class="times">讨论时间　14:20 – 14:44</div>
+<div class="keywords"><span>可画</span><span>AI排版</span><span>抠图</span></div>
 <q>对我来说工作量最大的，应该是封面的制作和内页素材寻找</q><cite>小红书-另见 · 14:32</cite>
 <q>再让他把每一页抠图添加到第一页，进行排版，这是他初步排版结果，我只需要微调一下就行</q><cite>小红书-另见 · 14:33</cite>
+<div class="similar"><b>相关讨论</b>
+<a class="past" href="https://gaogaoselfmedialearninggroup.github.io/x/2026/10/daily_report_2026-10-26.html#:~:text=%E7%94%A8GPT%2B%E5%8F%AF%E7%94%BB%E5%81%9A%E6%9D%82%E5%BF%97%E6%84%9F%E5%B0%81%E9%9D%A2"><time>2026-10-26</time>用GPT+可画做杂志感封面 ↗</a>
+<a class="past" href="https://gaogaoselfmedialearninggroup.github.io/x/2026/10/daily_report_2026-10-21.html#:~:text=%E5%8F%AF%E7%94%BB%E6%A8%A1%E6%9D%BF%E6%95%88%E7%8E%87%E6%B5%81%EF%BC%9A%E4%B8%80%E5%BC%A0%E5%A5%BD%E5%B0%81%E9%9D%A2%20%2B%20%E4%B8%80%E5%A5%97%E6%A8%A1%E6%9D%BF"><time>2026-10-21</time>可画模板效率流：一张好封面 + 一套模板 ↗</a>
+</div>
 </details>
 </article>
 </section><footer><a class="issue older">上一期</a><a href="#home">回到顶部 ↑</a><a class="issue newer">下一期</a></footer>
 </main></div>
 <dialog id="pool"><div class="row">金句画廊<button onclick="this.closest('dialog').close()">关闭</button></div><div id="choices"></div></dialog>
 <dialog id="calendar"><div class="row">选择日报日期<button onclick="this.closest('dialog').close()">关闭</button></div><form><input type="date" required value="2026-12-22" max="2026-12-22"><button>打开</button></form><span role="status"></span><a class="all-issues" href="https://gaogaoselfmedialearninggroup.github.io/x/historical_page_summary.html">浏览全部往期日报 ↗</a></dialog>
+<dialog id="library" aria-labelledby="lib-title">
+<div class="row"><b id="lib-title"></b><button onclick="this.closest('dialog').close()">关闭</button></div>
+<input type="search" placeholder="搜索标题或内容" aria-label="搜索收藏和工具">
+<div class="filters"></div><div class="results"></div>
+</dialog>
+<div id="notice" role="status"></div>
 <script>window.GaosEdition = {
   make(tag, className = "", text = "") {
     return Object.assign(document.createElement(tag), {
@@ -1881,6 +2158,7 @@ function show() {
   $("#byline").textContent =
     "— " + q.nextElementSibling.textContent + "　查看出处 ›";
   $("#byline").href = "#" + q.closest("article").id;
+  $(".lead").dispatchEvent(new Event("quotechange"));
 }
 if (!entries.length) $(".lead").hidden = true;
 else show();
@@ -1914,7 +2192,7 @@ const make = GaosEdition.make,
 let active = -1,
   pinned = null;
 $(".count").textContent = articles.length + " 篇";
-const size = articles.reduce((n, a) => n + a.textContent.length, 0);
+const size = all("article h2, article p, article h3, article q").reduce((n, a) => n + a.textContent.trim().length, 0);
 $("#stats").textContent =
   "本期 " +
   articles.length +
@@ -2372,6 +2650,284 @@ if (initial > 0)
   }
 
   window.GaosReportShare = { open };
+})();
+
+;
+(() => {
+  const library = $("#library"),
+    results = $("#library .results"),
+    search = $("#library input");
+  const key = "gaos-reading-v1";
+  let timer,
+    items = [],
+    mode,
+    filter;
+  function notice(message) {
+    clearTimeout(timer);
+    $("#notice").textContent = message;
+    timer = setTimeout(() => ($("#notice").textContent = ""), 1800);
+  }
+  function read() {
+    try {
+      const data = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(data))
+        items = data.filter(
+          (x) =>
+            x &&
+            /^\d{4}-\d{2}-\d{2}$/.test(x.day) &&
+            typeof x.title === "string" &&
+            typeof x.kind === "string",
+        );
+    } catch {}
+  }
+  read();
+  const id = (item) =>
+    JSON.stringify([item.day, item.kind, item.anchor, item.title]);
+  const saved = (item) => items.some((x) => id(x) === id(item));
+  function toggle(item) {
+    read();
+    const remove = saved(item);
+    const changed = remove
+      ? items.filter((x) => id(x) !== id(item))
+      : [item, ...items];
+    try {
+      localStorage.setItem(key, JSON.stringify(changed));
+      items = changed;
+    } catch {
+      if (library.open) window.alert("浏览器无法保存收藏，请检查存储权限");
+      else notice("浏览器无法保存收藏，请检查存储权限");
+      return;
+    }
+    update();
+    if (library.open) draw();
+    else notice(remove ? "已取消收藏" : "已加入我的收藏");
+  }
+  function bookmark(get) {
+    const button = make("button", "bookmark");
+    button.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></svg>';
+    button.sync = () => {
+      const item = get(),
+        on = saved(item);
+      button.setAttribute("aria-pressed", on);
+      button.title = (on ? "取消收藏" : "收藏") + item.kind;
+      button.setAttribute("aria-label", button.title);
+    };
+    button.onclick = () => toggle(get());
+    button.sync();
+    return button;
+  }
+  function update() {
+    all(".bookmark").forEach((button) => button.sync());
+  }
+  window.addEventListener("storage", (event) => {
+    if (event.key === key || event.key === null) {
+      read();
+      update();
+      if (library.open) draw();
+    }
+  });
+  const quoteItem = (q) => ({
+    day: date,
+    anchor: q.closest("article").id,
+    kind: "金句",
+    title: q.textContent,
+    by: q.nextElementSibling.textContent,
+  });
+  const button = (label, action) => {
+    const b = make("button", "minor", label);
+    b.onclick = action;
+    return b;
+  };
+  async function copy(text, b) {
+    try {
+      await navigator.clipboard.writeText(text);
+      const label = b.textContent;
+      b.disabled = true;
+      b.textContent = "已复制";
+      setTimeout(() => {
+        b.textContent = label;
+        b.disabled = false;
+      }, 1300);
+    } catch {
+      window.prompt("复制以下内容", text);
+    }
+  }
+  if (entries.length) {
+    $("#quote").before(bookmark(() => quoteItem(entries[pos])));
+    $(".copy-line").onclick = (e) =>
+      copy(entries[pos].textContent, e.currentTarget);
+    $(".lead").addEventListener("quotechange", update);
+  }
+  const tools = [];
+  articles.forEach((a, i) => {
+    const article = { day: date, anchor: a.id, kind: "话题", title: titles[i] };
+    a.querySelector(".share").before(bookmark(() => article));
+    a.querySelectorAll("q").forEach((q) => {
+      const bar = make("div", "actions"),
+        item = quoteItem(q);
+      const phrase = (q.textContent.match(/[\p{L}\p{N}]{5,18}/u) || [
+        q.textContent.slice(0, 18),
+      ])[0];
+      const keyword = button("爬楼词 · " + phrase, (e) =>
+        copy(phrase, e.currentTarget),
+      );
+      keyword.title = "复制原话片段，在微信群内搜索";
+      bar.append(
+        keyword,
+        button("复制原句", (e) => copy(q.textContent, e.currentTarget)),
+        bookmark(() => item),
+      );
+      q.nextElementSibling.after(bar);
+    });
+    if (a.closest(".group").querySelector("h1").textContent === "实用工具")
+      tools.push({ ...article, kind: "工具" });
+    a.querySelectorAll(".textcopy").forEach((p) => {
+      const summary = p.closest(".tools details")?.querySelector("summary");
+      const item = {
+        ...article,
+        kind: summary ? "提示词" : "模板",
+        title: summary?.textContent || article.title,
+        body: p.textContent,
+      };
+      tools.push(item);
+      p.nextElementSibling?.after(bookmark(() => item));
+    });
+  });
+  const archive = [["2026-12-21", "提示词", "四段可复用的AI提示词：诊断点击率、三视角、标题与封面", ""], ["2026-12-17", "工具", "AI做海报：让AI出英文装饰词，人来排版", ""], ["2026-12-14", "工具", "提问：小红书长文导入后排版错位，怎么办？", ""], ["2026-12-11", "模板", "职场话术笔记：被打探工资就这样装傻", ""], ["2026-12-10", "工具", "招聘软件哪个好？HR 用了六年只留下这一个", ""], ["2026-12-09", "工具", "提问：公众号长文排版，用自带工具还是另找插件？", ""], ["2026-12-09", "提示词", "AI 出图反推提示词：让模型先写提示词，再出图", ""], ["2026-12-08", "工具", "小红书自带排版工具大改版", ""], ["2026-12-07", "工具", "直发与短视频类招募 3 条（门槛低、可批量）", ""], ["2026-12-04", "提示词", "小红书点击率诊断：四段可复用AI提示词模板", ""], ["2026-12-04", "工具", "多平台同步与排版工具技巧", ""], ["2026-12-03", "工具", "贴图号内容样本：6 条可参考的标题与排版", ""], ["2026-12-01", "工具", "WorkBuddy：公众号发布与排版", ""], ["2026-11-30", "工具", "三个对标账号：探店美学与好物排版", ""], ["2026-11-28", "工具", "六份实操 PDF：从起号、对标到排版与被抄袭", ""], ["2026-11-18", "模板", "爆款观察：宠物赛道的“哈气”魔性模版", ""], ["2026-11-17", "模板", "01_对标拆解表模板", ""], ["2026-11-17", "工具", "Instagram排版参考与小红书Live图制作流", ""], ["2026-11-12", "模板", "可画模板做品牌观察文，提升排版质感", ""], ["2026-11-05", "模板", "好物分享最简单的排版模板", ""], ["2026-11-01", "工具", "采访互吹：IP声量工具还是虚荣陷阱？", ""], ["2026-11-01", "模板", "小红书九宫格美食模板：快速做出有氛围感的拼图", ""], ["2026-10-31", "工具", "提问：小红书笔记被卡审，有什么工具可以查敏感词？", ""], ["2026-10-31", "工具", "智云25w补光灯：美食博主人手一个的生产力工具", ""], ["2026-10-26", "工具", "用GPT+可画做杂志感封面", ""], ["2026-10-24", "模板", "视频风格对标清单：先建一个“参考账号库”再动手拍", ""], ["2026-10-23", "模板", "糕老师的“路人评论思路”话术模板：让评论区自己跑起来", ""], ["2026-10-21", "模板", "封面模板与可画排版：20分钟发一篇的效率流", ""], ["2026-10-21", "模板", "可画模板效率流：一张好封面 + 一套模板", ""], ["2026-10-20", "工具", "提问：自己配音、可画做图，视频却被平台标注“AI生成”，怎么申诉回来？", ""], ["2026-10-20", "模板", "可画模板大放送：送礼清单 / 爱用物合集 / 性冷淡风一次集齐", ""], ["2026-10-20", "工具", "GPT 生图转 PPTX 再导入可画：AI 图也能自由编辑", ""], ["2026-10-15", "工具", "敏感词自查：AI、平台工具，还是“凭感觉”？", ""], ["2026-10-15", "模板", "值得对标的账号清单：从探店到达人赛道的六个样本", ""], ["2026-10-15", "模板", "职场好物选题库：一份可以直接用的拍摄清单", ""], ["2026-10-14", "模板", "男生好物分享对标账号合集与选题清单", ""], ["2026-10-14", "工具", "平台新动态：小红书\"小工具\"全量上线", ""], ["2026-10-06", "工具", "PDF24：从PDF中一键提取图片的实用工具", ""], ["2026-10-04", "工具", "AI剪日常视频完整工作流：从素材整理到成片验收", ""], ["2026-10-04", "提示词", "AI剪日常视频完整工作流（附提示词）", ""], ["2026-10-01", "模板", "小号卖资料实战：从简历模板到“收入前三”的路径", ""], ["2026-09-30", "工具", "AI猫咪视频的创意瓶颈：工具不缺，缺的是\"猫味\"和剧情", ""], ["2026-09-30", "工具", "低成本AI视频工具：seedance + 火山引擎套餐（50元/月）", ""], ["2026-09-29", "模板", "小红书违禁词避坑：护肤品与减脂类商单敏感词清单", ""], ["2026-09-29", "工具", "提问：在哪里能查小红书违禁词？有检测工具吗？", ""], ["2026-09-28", "工具", "AI生图实战：日杂排版参考与豆包试妆", ""], ["2026-09-28", "工具", "日杂排版参考与AI生图博主案例库", ""], ["2026-09-24", "工具", "小红书违禁词检测工具（一键排查限流风险）", ""], ["2026-09-21", "工具", "AI手搓排版工具的“踩坑”与Git版本控制方案", ""], ["2026-09-20", "工具", "提问：小红书隐藏以前的笔记能否批量操作？", ""], ["2026-09-20", "工具", "阿南的AI手搓排版工具：口述即可自动排版", ""], ["2026-09-18", "工具", "AI工具推广限流风险与报备策略", ""], ["2026-09-17", "模板", "AI手办模板：小红书内容创作的新玩法探索", ""], ["2026-09-17", "提示词", "AI手办提示词模板：八种酷飒风格3D玩偶包装图", ""], ["2026-09-15", "模板", "盒马一人食笔记模板：番茄蔬菜鱼片汤", ""], ["2026-09-13", "工具", "提问：网盘总捆绑装浏览器、公司电脑又上不了插件商店，浏览器到底该用哪个？", ""], ["2026-09-13", "模板", "职场生活小博主对标账号清单（3 个）", ""], ["2026-09-11", "工具", "商单数据复盘：为什么“软科普 + 结构化排版”更受欢迎", ""], ["2026-09-10", "工具", "AI工具协作工作流：Workbuddy+Deepseek组合提效", ""], ["2026-09-10", "模板", "爆款内容公式：“因为……所以……”+NPD句式实操", ""], ["2026-09-09", "模板", "小红书爆款封面与标题模板（别有所为老师分享）", ""], ["2026-09-09", "工具", "AI工具WorkBuddy与IMA知识库组合用法", ""], ["2026-09-06", "工具", "字节跳动推广机会：职场博主可关注的AI工具内容方向", ""], ["2026-08-30", "工具", "fawen.fun——公众号排版神器", ""], ["2026-08-28", "工具", "WorkBuddy AI拆解工具：爆款笔记的情绪曲线分析", ""], ["2026-08-27", "工具", "在线排版工具：fawen.fun", ""], ["2026-08-25", "工具", "可画拼图：一键搞定图文排版", ""], ["2026-08-21", "模板", "提问：小红书封面模板哪种在信息流里更容易吸引点击？", ""], ["2026-08-21", "模板", "AI排版HTML模板：可自由改动的封面/图文利器", ""], ["2026-08-16", "工具", "实用工具流：播客音频一键转录文字稿", ""], ["2026-08-15", "模板", "小红书运营实操模板：写笔记前5分钟填空法", ""], ["2026-08-14", "工具", "播客音频一键转录文字稿（工具流）", ""], ["2026-08-13", "工具", "实用工具流：播客音频一键转录文字稿", ""], ["2026-08-12", "工具", "低技术门槛玩法：用 AI 与网页实现互动式小工具开发", ""], ["2026-08-11", "工具", "自媒体创作者的“手搓”情怀与资料搜集：工具化时代的写作痛点", ""], ["2026-08-11", "提示词", "封面图文设计的“终极反推”AI提示词模板", ""], ["2026-08-10", "工具", "磨刀不误砍柴工：可画（Canva）对多频商单修改的提效本质", ""], ["2026-08-10", "模板", "变白嫖为双赢打包合作：自媒体多账号矩阵谈判话术", ""], ["2026-08-08", "模板", "不依赖模板：如何利用“空白设计法”打造高逼格杂志风排版？", ""], ["2026-08-06", "模板", "精选母婴内容：奶爸手搓硬核待产包清单", ""], ["2026-08-03", "模板", "自媒体置换与商单对接的“标准SOP资料模板”", ""], ["2026-07-13", "模板", "社群复活与信任激活：有观点的“金字塔社群对话术”", ""], ["2026-07-03", "模板", "自媒体博主绝密宝藏：104个母婴与好物核心品牌PR直连清单", ""], ["2026-07-02", "工具", "提问：第一次写商单感觉没有底气，不满意排版怎么办？", ""], ["2026-06-27", "工具", "跨界类比法：强行碰撞场景，批量制造抽象脑洞", ""], ["2026-06-26", "工具", "经典心法回顾：昍老师关于排版、情绪起伏与分层变现的系统论述", ""], ["2026-06-19", "工具", "提问：小红书封面如何设计和排版才能突出重点？", ""], ["2026-06-18", "工具", "提问：如何优化视觉卡片和封面排版，提高小红书搜索点击率？", ""], ["2026-06-12", "工具", "手作与DIY类设计图文的起爆排版公式", ""], ["2026-06-10", "工具", "提问：公众号高能排版和内容编辑，大家目前主要在用哪些工具？", ""], ["2026-06-10", "工具", "飞书文档至微信公众号一键排版渲染神器 (feishu2wx)", ""], ["2026-06-08", "工具", "提问：如何给不懂代码、不懂AI的团队，搭建一个稳定好用且成本低的抠图/设计工作流？", ""], ["2026-06-08", "工具", "小红书高质感 9:16 图文排版 SKILL (V2 增强版)", ""], ["2026-06-07", "模板", "自媒体长青秘诀：爆款模板的“旧酒装新瓶”与冷饭热炒策略", ""], ["2026-06-07", "模板", "打破“朋友圈”局限：穿搭博主如何通过“钩子”话术打造高价值笔记", ""], ["2026-06-06", "工具", "小红书内容自动化工作流的边界与“活人感”人设之争", ""], ["2026-06-06", "工具", "小红书自动化排版精细工具包 (Skill.md)", ""], ["2026-06-06", "工具", "自媒体AI热点Skill与热点分析网站", ""], ["2026-06-05", "工具", "AI自动化内容生产：每天更新30+篇的古法调教与技术流玩法", ""], ["2026-06-04", "提示词", "小红书自动排版 AI 提示词工具（SKILL.md）", ""], ["2026-05-30", "模板", "中高端绅士消费品类排版模板及Clarks品牌科普实践", ""], ["2026-05-25", "工具", "职场晋升与自媒体退路：从“瓜姐”竞聘风波看“工具人”的合理退守", ""], ["2026-05-22", "工具", "提问：模仿旧爆款写的脚本、拍出来的视频却数据极其惨淡，问题出在哪里？", ""], ["2026-05-21", "工具", "微博媒体相册快速无水印批量下载插件", ""], ["2026-05-12", "工具", "AI辅助制作的个人时间追踪网页工具", ""], ["2026-05-09", "工具", "高效工具流：一秒获取屏幕颜色代码与图片防变形技巧", ""], ["2026-05-08", "工具", "媒介即信息：如何区分图文写作与口播脚本", ""], ["2026-05-08", "工具", "效率工具推荐：`时间块`App", ""], ["2026-05-07", "工具", "AI赋能创意工作流：从产品摄影到艺术大片", ""], ["2026-05-06", "模板", "账号定位升级：从“好物清单”到“场景解决方案”", ""], ["2026-04-29", "工具", "求职黑科技：AI简历优化与面试模拟陪练工具", ""], ["2026-04-29", "模板", "内容创作者必备：小红书违禁词自查工具与清单", ""], ["2026-04-27", "工具", "工具分享：关注小红书官方账号，每周获取站内热点与流量扶持信息", ""], ["2026-04-24", "工具", "创作者必备效率工具：`get笔记`与录音卡", ""], ["2026-04-22", "提示词", "宝藏Prompt分享：用AI担任你的“IP成长顾问”", ""], ["2026-04-19", "工具", "效率工具与实战技巧合集", ""], ["2026-04-18", "工具", "AI工具的边界与平台规则：限制AI其实是保护创作者", ""], ["2026-04-17", "工具", "提问：小红书长图文排版如何提升阅读体验和高级感？", ""], ["2026-04-13", "工具", "小红书“水军”账号识别与MCN批量化运营模式揭秘", ""], ["2026-04-13", "工具", "AI视频生成工具深度解析：可灵（Kling）与即梦（Seedance）如何选？", ""], ["2026-04-07", "模板", "AI调教模板：让AI帮你写出精妙的“跨界类比”", ""], ["2026-04-05", "模板", "提问：如何为系列笔记设计一套既美观又高效的封面模板？", ""], ["2026-04-05", "工具", "实用工具：如何选择适合拍视频的手机", ""], ["2026-04-04", "模板", "效率工具分享：用“醒图”App实现图片批量修图与模板化", ""], ["2026-04-03", "工具", "提问：与经纪人/商务合作，如何避免沦为“执行工具人”？", ""], ["2026-04-02", "提示词", "给AI“降智”：一种反直觉的高效提示词技巧", ""], ["2026-04-01", "工具", "AI驱动的小红书监控与内容库工具流", ""], ["2026-03-30", "工具", "AI日报的商业化路径：从个人工具到订阅制产品的构建", ""], ["2026-03-29", "工具", "AI赋能高效备课：从聊天到PPT的全自动工作流", ""], ["2026-03-28", "工具", "提问：飞书协作时，文件夹权限设置不成功怎么办？", ""], ["2026-03-26", "工具", "Yùlín的自动化“养龙虾”指南：利用Minimax Agent解放生产力", ""], ["2026-03-26", "模板", "群友深夜头脑风暴：百元级“幸福感好物”清单", ""], ["2026-03-24", "工具", "提问：如何选择和使用美发工具以达到蓬松效果？", ""], ["2026-03-22", "工具", "AI内容创作新思路：从图生视频（Img-to-Video）工作流", ""], ["2026-03-18", "模板", "种草笔记的“高级感”误区：从“广告模板”到“真实生活”的进化", ""], ["2026-03-17", "工具", "AI工具箱更新：秘塔、Claude与Deepseek等实战分享", ""], ["2026-03-09", "工具", "摄影工具分享：美图秀秀“透视矫正”功能", ""], ["2026-03-08", "工具", "实用工具流：高效下载网页受限图片与视频", ""], ["2026-03-06", "工具", "自动化工具的冰与火：AI Agent背后的安全与财务陷阱", ""], ["2026-03-06", "提示词", "AI绘画技巧：一组提示词显著提升画面质感", ""], ["2026-03-05", "提示词", "AI赋能内容创作：从封面设计优化到高级提示词工程", ""], ["2026-03-05", "提示词", "狒狒老师的AI生图高级提示词“咒语”", ""], ["2026-03-05", "工具", "AI生图工具推荐：豆包与 XingLiu (Banana 2)", ""], ["2026-02-09", "模板", "送礼话术宝典：如何让礼物送得“有理有据”？", ""], ["2026-02-07", "工具", "问：Kiki的排版那么好看，是专业设计师吗？如何提升设计能力？", ""], ["2026-02-05", "工具", "实用工具：猫抓插件，轻松下载网页音视频", ""], ["2026-02-03", "工具", "小红书运营必备：平台规则更新与实用工具集", ""], ["2026-02-03", "提示词", "AI生图提示词参考：Nano Banana Prompt分享", ""], ["2026-02-01", "模板", "内容创作万能公式：种草文的话术模板与核心思路", ""], ["2026-01-29", "模板", "内容模板分享：高质感“精致男生”好物合集", ""], ["2026-01-26", "工具", "提问：公众号搬运并翻译国外网站的文章，能否标记为“原创”？", ""], ["2026-01-19", "工具", "内容创作者必备：小红书敏感词检测工具", ""], ["2026-01-12", "工具", "工具分享：特殊花样字体生成器", ""], ["2026-01-08", "工具", "AI工具流：高效生成多角色TTS听力音频", ""], ["2026-01-07", "工具", "官方工具更新：小红书上线PC端笔记违规检测功能", ""], ["2026-01-03", "工具", "提问：哪个AI工具能画类似XMind的思维导图？", ""], ["2025-12-25", "模板", "提问：小红书自带模板真的有流量加成吗？", ""], ["2025-12-19", "工具", "AI提效工具流：如何让AI帮你做PPT？", ""], ["2025-12-11", "模板", "提问：小红书长文模板排版错乱、草稿箱内容丢失怎么办？", ""], ["2025-12-10", "模板", "宝藏模板：与PR高效沟通的“达人合作信息表”", ""], ["2025-12-10", "模板", "小红书“学术论文”风格封面模板", ""], ["2025-12-05", "工具", "内容创作的道与术：从选题库心态到高效工作流", ""], ["2025-12-05", "工具", "高效工具箱：Instagram/TikTok等平台视频无水印下载方法汇总", ""], ["2025-12-01", "模板", "深度剖析职场博主的“三阶话术”：如何筛选用户、抬高身价并实现多重变现", ""], ["2025-11-30", "工具", "小红书图文排版工具之困与破解之道", ""], ["2025-11-30", "提示词", "AI作图神器：手绘信息图提示词（Prompt）大公开", ""], ["2025-11-30", "工具", "内容创作者必备：敏感词查询工具箱", ""], ["2025-11-26", "模板", "微博平台违禁词更新清单", ""], ["2025-11-22", "工具", "提问：小红书长图文排版用什么工具最高效？", ""], ["2025-11-19", "工具", "效率神器：稿定设计（长图编辑工具）", ""], ["2025-11-18", "工具", "提问：小红书发布长图文，有什么高效的排版工具推荐？", ""], ["2025-11-17", "工具", "提问：公众号文章可读性差，如何快速优化排版？", ""], ["2025-11-15", "模板", "微变现实战：6.6元的项目管理模板也能开张", ""], ["2025-11-14", "模板", "告别“不好看”，用「可画」模板轻松打造高颜值个人介绍", ""], ["2025-11-11", "工具", "剪映会员省钱技巧：告别官方高价", ""], ["2025-10-29", "提示词", "AI写作提效Prompt：“逆练真经法”", ""], ["2025-10-28", "模板", "职场“三明治”沟通法：高情商管理与向上管理的话术宝典", ""], ["2025-10-28", "工具", "实用工具：X查权重助手小程序", ""], ["2025-10-27", "工具", "个人可持续防疫工具箱：从口罩到空气监测", ""], ["2025-10-21", "模板", "提问：小红书的“长文模版”功能流量开始萎缩，是否还需要坚持使用？", ""], ["2025-10-21", "工具", "AI生图工具推荐：锋哥自研「易像」与专业级「LovArt」", ""], ["2025-10-20", "工具", "AI提效工作流：从课程教案到PPT讲稿一键生成", ""], ["2025-10-18", "工具", "锋哥出品AI图像工具：解放生产力的创作神器", ""], ["2025-10-17", "工具", "飞书文档去水印神器：锋哥分享浏览器脚本，解放生产力", ""], ["2025-10-12", "工具", "运营宝典：小红书官方推流格式与精美排版技巧", ""], ["2025-10-11", "工具", "小红书排版之痛：一场创作者的“情绪按摩课”", ""], ["2025-10-05", "工具", "AI图像工具：lovart.ai", ""], ["2025-10-04", "工具", "公众号文章如何高效排版？告别丑陋的编辑器！", ""], ["2025-10-03", "工具", "剪映视频制作实用教程：AI配音与关键词字幕技巧", ""], ["2025-10-02", "工具", "AI效率工具：Kimi Agent一键生成精美PPT", ""], ["2025-09-30", "工具", "小红书长文编辑器吞内容、丢排版怎么办？", ""], ["2025-09-30", "工具", "群友分享：一款在线作图/创意工具“意象”", ""], ["2025-09-29", "工具", "文案秒变高级感：日日分享的“现代诗”排版法", ""], ["2025-09-28", "工具", "怎么批量把小红书长图文笔记转为文字？", ""], ["2025-09-26", "工具", "图文笔记必备：平面设计排版五大原则", ""], ["2025-09-26", "工具", "内容创作者神器：一站式产品对比网站Versus", ""], ["2025-09-25", "工具", "小红书排版优秀案例：@Mindbrew思维精酿", ""], ["2025-09-24", "工具", "高大壮出品：小红书长文排版心法1.0（笨就是慢，但慢就是快）", ""], ["2025-09-23", "工具", "实用工具流：播客音频一键转录文字稿", ""]].map(([day, kind, title, anchor]) => ({
+    day,
+    kind,
+    title,
+    anchor,
+  }));
+  let catalog = [...tools, ...archive];
+  let loaded = false;
+  function refresh() {
+    if (!online || loaded) return;
+    fetch(new URL("../../search/reading.json", location.href), {
+      cache: "no-cache",
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        if (!Array.isArray(data)) return;
+        catalog = [
+          ...tools,
+          ...data
+            .filter(
+              (x) =>
+                x.kind && x.day !== date && /^\d{4}-\d{2}-\d{2}$/.test(x.day),
+            )
+            .map(({ day, kind, title, anchor }) => ({
+              day,
+              kind,
+              title,
+              anchor,
+            })),
+        ];
+        loaded = true;
+        if (library.open && mode === "工具箱") draw();
+      })
+      .catch(() => {});
+  }
+  function destination(item) {
+    return (
+      issueURL(item.day) +
+      "#" +
+      (item.anchor ||
+        ":~:text=" + encodeURIComponent(item.title).replaceAll("-", "%2D"))
+    );
+  }
+  function draw(reset = false) {
+    const buttons = $("#library .filters"),
+      query = search.value.trim().toLowerCase();
+    buttons.replaceChildren();
+    const allItems = mode === "收藏" ? items : catalog;
+    for (const label of ["全部", ...new Set(allItems.map((x) => x.kind))]) {
+      const b = button(label, () => {
+        filter = label;
+        draw(true);
+      });
+      b.setAttribute("aria-pressed", filter === label);
+      buttons.append(b);
+    }
+    const matches = allItems.filter(
+      (x) =>
+        (filter === "全部" || filter === x.kind) &&
+        [x.title, x.day, x.by, x.body].join(" ").toLowerCase().includes(query),
+    );
+    const top = results.scrollTop;
+    const info = make(
+      "div",
+      "note",
+      mode === "收藏"
+        ? "收藏保存在此浏览器 · " + matches.length + " 条"
+        : "共 " + matches.length + " 条 · 点击标题查看原文",
+    );
+    results.replaceChildren(info);
+    if (!matches.length)
+      results.append(
+        make(
+          "div",
+          "empty",
+          mode === "收藏" && !items.length
+            ? "点书签可收藏话题、金句和工具"
+            : "没有匹配内容，试试其他关键词",
+        ),
+      );
+    for (const item of matches) {
+      const row = make("div", "record");
+      const label = make(
+        "div",
+        "note",
+        [item.day, item.kind, item.by].filter(Boolean).join(" · "),
+      );
+      const a = make("a", "", item.title);
+      a.href = destination(item);
+      if (item.day === date && item.anchor) {
+        a.href = "#" + item.anchor;
+        a.onclick = (e) => {
+          e.preventDefault();
+          const n = nodes.findIndex((x) => x.id === item.anchor);
+          if (n < 1) return;
+          library.close();
+          const target = [...nodes[n].querySelectorAll("q,.textcopy")].find(
+            (el) => el.textContent === (item.body || item.title),
+          );
+          if (target?.closest("details")) target.closest("details").open = true;
+          jump(n);
+          if (target) target.scrollIntoView({ block: "center" });
+        };
+      }
+      row.append(
+        label,
+        a,
+        button(saved(item) ? "取消收藏" : "收藏", () => {
+          filter = mode === "收藏" ? "全部" : filter;
+          toggle(item);
+        }),
+      );
+      if (item.body || item.kind === "金句")
+        row.append(
+          button("复制", (e) => copy(item.body || item.title, e.currentTarget)),
+        );
+      results.append(row);
+    }
+    results.scrollTop = reset ? 0 : top;
+  }
+  search.oninput = () => draw(true);
+  all("[data-shelf]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        read();
+        mode = b.dataset.shelf;
+        filter = "全部";
+        search.value = "";
+        $("#lib-title").textContent = b.textContent;
+        draw(true);
+        library.showModal();
+        if (mode === "工具箱") refresh();
+      }),
+  );
 })();
 </script>    <!-- Shared site search -->
     <script src="../../assets/search.js" defer data-gj-search-script="true"></script>
