@@ -916,6 +916,27 @@ input {
 article > details:not(.source) summary {
   scroll-margin-top: 85px;
 }
+article > p:not(.textcopy):has(+ .story-more:not([open])) {
+  mask-image: linear-gradient(#000 calc(100% - .95em), transparent);
+}
+.story-more:not([open]) {
+  margin-top: 10px;
+}
+.story-more:not([open]) > summary {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--soft);
+}
+.story-more > summary::after {
+  flex-shrink: 0;
+}
+.story-more > summary:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
 @media (max-width: 365px) {
   .intro span {
     max-width: 225px;
@@ -1860,7 +1881,7 @@ article > .row > span {
 <p><small>可爱现在的报价</small><b>乱尿问题120元/小时；一个月跟进388元</b></p>
 <p><small>日日列的三档</small><b>有问有答100元一个问题；实时咨询500元/小时、需预约；跟进回访一月1000元（含一个问题、一小时咨询和8次回访）</b></p>
 </div>
-<details><summary><span>继续阅读 · 转账风险怎么判断，三档价卖给谁</span><em>收起正文</em></summary>
+<details class="story-more"><summary><span>展开正文 · 转账风险怎么判断，三档价卖给谁</span><em>收起正文</em></summary>
 <h3>只能微信转账能说明什么</h3>
 <p>对“只能微信转账、闲鱼用不了”，群里给了诈骗之外的几种解释：MUSEDAILY说之前闲鱼遇到未成年人没有支付宝，只能走微信；小鱼干猜失信人员的账号也会这样。可爱自己观察到的异常有三条：说话非常客气、给钱特别主动、事情一直有变数——昨天约好今天拉群，今天又说缓几天。</p>
 <p>也有反向提醒：加过真外国人的群友同样见过风险提示，糕也说微信弹提醒本身就正常。弄潮鹅先开玩笑说像“他们play中的一环”，后来又猜对方更多是为了缓解对象的情绪；可爱猜过是不是装暴发户、引自己主动追问。到讨论结束时，仍没人下定论：可爱说现在还不能判断，先正常沟通；糕先说现在看起来挺正常，之后说信息还比较少、先观察。那1000元最后怎么处理，记录里没有后续。</p>
@@ -1891,7 +1912,7 @@ article > .row > span {
 <p>傍晚，Iris瞳发了一张美食图，问有没有改进意见，群友的反馈集中在三处：一是“这些食材看起来各是各的，不是很香”；二是调色过黄、锐化太多，高光处带出黑色描边；三是光位——对标是自然光侧光，Iris瞳这张是室内灯，而且没照到碗里。狒狒补了构图：参考图里虾和牛肉占主位，绿红辣椒两侧点缀，面条只作背景，碗外还有虚化背景，既交代家里场景又让视线落回碗里。糕的说法更直接：不打算拍盘子构图，那食物的质感、美味、色泽和细节就要拍出来；标题可以问AI，构图可以学别人的。</p>
 <p>Iris瞳先问拍完了还能怎么补救，后来又发一张问“这个看着好些不”，另见回“比上一个好点”，Iris瞳说“那我试试调滤镜”；再后来Iris瞳又问“这个是不是提升些？”，狒狒建议如果不好改，就调整标题正常发。</p>
 <p>同一时段还有一层讨论是标题：淡茧把9条AI生成的减脂餐标题发进群，说自己更中意2号，群友选的却不一样。</p>
-<details><summary><span>继续阅读 · 九条标题的取舍、另两盆图与“发了再说”</span><em>收起正文</em></summary>
+<details class="story-more"><summary><span>展开正文 · 九条标题的取舍、另两盆图与“发了再说”</span><em>收起正文</em></summary>
 <h3>九条标题：自己中意的，和群友选的不一样</h3>
 <p>这9条都围绕“这顿饭没一样是自己做的”——蔬菜是外卖，米饭是微波炉的，牛肉是卤菜店买的，其中一条写成“不能开火的人，晚饭就靠这三样”。淡茧自己中意2号；Sophie妮和另见盯住了“不开火”这个信息，另见直接给了一版“不开火！下班15分钟吃上减脂餐”；水牛选8号，理由是“有活人感”。</p>
 <div class="compare">
@@ -1922,7 +1943,7 @@ article > .row > span {
 <section class="group"><h1>问答精选</h1>
 <article  id="story-3" data-label="评论区怪评论：删掉再拉黑" tabindex="-1"><div class="row"><span>评论处理</span><button class="share" aria-label="分享评论处理"></button></div><h2>评论区出现奇怪评论：删掉，顺便拉黑</h2>
 <p>有人贴出一张评论截图问：评论区出现奇怪的评论怎么处理，直接删掉吗（截图内容未提供）。群里给的回复只有一句：顺便拉黑。提问的人回了个“好滴”。</p>
-<details><summary><span>继续阅读 · 删除前要不要回一句（编辑拟写）</span><em>收起正文</em></summary>
+<details class="story-more"><summary><span>展开正文 · 删除前要不要回一句（编辑拟写）</span><em>收起正文</em></summary>
 <h3>删除前要不要回一句（编辑拟写）</h3>
 <p>群里只给了动作，没有给说法，也没聊平台的举报入口。如果不想一句话不说就删，可以先回一句再操作；下面这句是编辑拟写的示例，不是群友原话。</p>
 <p class="textcopy">这条评论不太合适，我先删掉啦，谢谢关注。</p><button class="copy">复制回复</button>
@@ -1941,7 +1962,7 @@ article > .row > span {
 <article  id="story-4" data-label="破万粉的宝鹅：得先发一百篇" tabindex="-1"><div class="row"><span>破万粉</span><button class="share" aria-label="分享破万粉"></button></div><h2>宝鹅破万粉、绵羊破两千：发了再说，比藏着掖着强</h2>
 <p>晚上20:57，弄潮鹅在群里发了一张截图（图片内容未提供），糕随即说“破万了破万了，以后就是KOL，报价直接上一层楼”。21:37，弄潮鹅在群里发红包，糕引用红包@所有人恭喜宝鹅破万粉。弄潮鹅自己在群里补了两条：去年9月26日进的群，以及翻出4月23日自己发的一条旧消息——“我现在就想快点涨粉，感觉涨粉好难啊。不敢想象破万那天”。</p>
 <p>同一晚22:24，绵羊绵羊破两千发红包，糕在群里说“不是安慰：你的粉很值钱”；绵羊回“我要更努力”，有人接“相当值钱的2000粉”。</p>
-<details><summary><span>继续阅读 · 时间戳、两个循环与不敢发</span><em>收起正文</em></summary>
+<details class="story-more"><summary><span>展开正文 · 时间戳、两个循环与不敢发</span><em>收起正文</em></summary>
 <h3>时间戳和草稿箱</h3>
 <p>小别说了一句“看到了草稿箱 32”，糕顺着回：“所以我说得发个一百篇”。</p>
 <h3>两个循环</h3>
@@ -1963,7 +1984,7 @@ article > .row > span {
 <article  id="story-5" data-label="看展流量好，但上班族难做" tabindex="-1"><div class="row"><span>看展赛道</span><button class="share" aria-label="分享看展赛道"></button></div><h2>看展探店流量和预算都高，门槛是你得有肉身去拍</h2>
 <p>下午有人提到，最近看展的点赞比以前多很多，但没研究明白为什么。爱河游泳健将回得很直接：不管啥展流量都好，在上海做探展探店尤其垂直，而且给探展博主的预算都挺高，拍的时候最好露出品牌logo、和品牌合影。糕补了原因：没钱的没空看展，和宠物行为一个道理；单价极高，因为需要肉身去拍。</p>
 <p>门槛也在这里：糕问了一句“天天上班加班的牛马有空做看展博主？”，并说自己给新人建议时一般推荐职场号——不用线下出行，能加班写、摸鱼写、周末写，不会主动建议看展、探店、摄影、美妆；当然还要看对方背景再定。</p>
-<details><summary><span>继续阅读 · 展方的预算逻辑与最新tag</span><em>收起正文</em></summary>
+<details class="story-more"><summary><span>展开正文 · 展方的预算逻辑与最新tag</span><em>收起正文</em></summary>
 <h3>展方为什么一定花这笔钱</h3>
 <p>按糕的说法，展的预算一定要花、而且会预留，因为做了展不宣传，没人去打卡，就没有曝光数据衬托；糕自己不在上海，上海的展会找糕供稿直发。爱河还提了一句，可以组队去拍上海探展探店——只是提议，记录里没有下一步。</p>
 <h3>最新动态：带tag有扶持</h3>
